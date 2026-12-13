@@ -1,0 +1,142 @@
+# =====================================================================
+# DIGITAL ASSET MANAGER - DEMO INPUTS (same order as test cases TC-01..TC-13)
+# =====================================================================
+# HOW TO USE:
+#  - Lines starting with "#" are notes for you. Do NOT type them.
+#  - Run the program FRESH (no assets added yet), then copy and paste
+#    one batch at a time (only the lines under each title).
+#  - Keep the order. Each batch depends on the one before it.
+#  - Do not redirect this whole file into the program (< file), because
+#    the notes would be read as input.
+# =====================================================================
+
+
+# ---------------------------------------------------------------------
+# TC-01  View seeded assets
+# ---------------------------------------------------------------------
+# Expected: 4 assets listed -> IDs 104, 101, 108, 102
+1
+
+
+# ---------------------------------------------------------------------
+# TC-02  Register a unique asset
+# ---------------------------------------------------------------------
+# Expected: "Asset #105 (Trailer.wav) registered in Linked List and BST."
+2
+105
+Trailer.wav
+Audio
+v1.0
+42.5
+Mohamed
+
+
+# ---------------------------------------------------------------------
+# TC-03  Duplicate asset ID
+# ---------------------------------------------------------------------
+# Expected: "Error: Asset ID already exists. Duplicate IDs are not allowed."
+2
+105
+
+
+# ---------------------------------------------------------------------
+# TC-04  Submit update request (enqueue)
+# ---------------------------------------------------------------------
+# Expected: "Update Request #5001 for Asset #101 added to FIFO Queue."
+6
+101
+v1.3
+21.0
+Yara
+4K fix
+
+
+# ---------------------------------------------------------------------
+# TC-05  Update request for a missing ID
+# ---------------------------------------------------------------------
+# Expected: "Error: Asset ID not found in BST index."
+6
+999
+
+
+# ---------------------------------------------------------------------
+# TC-06  Approve next request (FIFO)
+# ---------------------------------------------------------------------
+# Expected: Asset #101 updated to v1.3, previous version (v1.2) pushed to stack
+8
+
+
+# ---------------------------------------------------------------------
+# TC-07  Approve with an empty queue
+# ---------------------------------------------------------------------
+# Expected: "Queue Underflow: No pending asset update requests to approve."
+8
+
+
+# ---------------------------------------------------------------------
+# TC-08  Rollback (LIFO)
+# ---------------------------------------------------------------------
+# Expected: "Rollback complete: Asset #101 (HeroBanner_4K.png) restored to version v1.2 (18.5 MB)."
+9
+
+
+# ---------------------------------------------------------------------
+# TC-09  Rollback with an empty stack
+# ---------------------------------------------------------------------
+# Expected: "Stack Underflow: No previous asset versions available for rollback."
+9
+
+
+# ---------------------------------------------------------------------
+# TC-10  Sort by file size (bubble sort)
+# ---------------------------------------------------------------------
+# Expected: ascending by MB -> 2.4, 9.8, 18.5, 42.5, 64
+5
+
+
+# ---------------------------------------------------------------------
+# TC-11  BST search and traversals
+# ---------------------------------------------------------------------
+# Expected: details of #108 (CharacterRig_Base.fbx), then inorder IDs
+# ascending: 101, 102, 104, 105, 108, followed by the preorder listing
+11
+108
+12
+
+
+# ---------------------------------------------------------------------
+# TC-12  Cascading delete (list + BST + queue)
+# ---------------------------------------------------------------------
+# Expected: "Asset #102 deleted from Linked List and BST (1 pending update request(s) removed)."
+6
+102
+v1.9
+12
+Omar
+Icon fix
+4
+102
+
+
+# ---------------------------------------------------------------------
+# TC-13  Invalid input handling
+# ---------------------------------------------------------------------
+# "abc" as a menu choice and -5 as a size are rejected and re-prompted.
+# Expected: "Invalid input. Please enter a valid integer."
+#           "Invalid input. Please enter a positive number."
+# (then 5.5 is accepted and asset #106 is registered)
+abc
+2
+106
+Cover.psd
+Illustration
+v1.0
+-5
+5.5
+Sara
+
+
+# ---------------------------------------------------------------------
+# End
+# ---------------------------------------------------------------------
+0
